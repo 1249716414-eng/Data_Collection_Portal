@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('nav_home',lang) }}{% endblock %}
+{% block content %}
+<section class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span>{{ tr('home_eyebrow',lang) }}</div><h1 class="page-title">{{ tr('hello',lang) }}<span>{{ tr('participant',lang) }}</span></h1><p class="page-subtitle">{{ tr('home_subtitle',lang) }}</p></div><div class="welcome-meta"><span class="meta-label">{{ tr('your_id',lang) }}</span><strong>{{ user.token[:8] }}····{{ user.token[-3:] }}</strong><span class="meta-status"><i></i>{{ tr('session_active',lang) }}</span></div></section>
+<section class="hero-panel">
+  <div class="hero-copy"><div class="hero-kicker"><span>{{ tr('research_focus_zh',lang) }}</span><i></i> {{ tr('wellbeing_zh',lang) }}</div><h2>{{ tr('hero_title_1',lang) }}<br><em>{{ tr('hero_title_2',lang) }}</em></h2><p>{{ tr('hero_desc',lang) }}</p><a class="button button-light" href="/preconditions">{{ tr('hero_cta',lang) }} <span>→</span></a><div class="hero-foot"><span class="hero-foot-icon">⌑</span> {{ tr('hero_privacy',lang) }}</div></div>
+  <div class="hero-visual" aria-label="{{ tr('hero_desc',lang) }}"><div class="visual-grid"></div><div class="visual-tag">{{ tr('visual_tag',lang) }} <b>01—05</b></div><div class="visual-axis"><span>{{ tr('week_t',lang) }}</span><span class="axis-line"></span><span>{{ tr('week_t_plus',lang) }}</span></div><div class="visual-track"><div class="track-node node-primary"><small>{{ tr('input_features_zh',lang) }}</small><strong>{{ tr('preconditions',lang) }}</strong><span>{{ tr('study_pressure_env',lang) }}</span></div><div class="track-connector"><i></i><i></i><i></i></div><div class="track-node node-next"><small>{{ tr('outcome_zh',lang) }}</small><strong>{{ tr('overwork_state',lang) }}</strong><span>{{ tr('next_week',lang) }}</span></div></div><div class="visual-bottom"><span><b>4</b> {{ tr('paired_cycles',lang) }}</span><span class="visual-bottom-line"></span><span>{{ tr('forecast_window',lang) }} <b>+1 {{ tr('week_unit',lang) }}</b></span></div><div class="visual-orb orb-one"></div><div class="visual-orb orb-two"></div></div>
+</section>
+<section class="home-timeline">
+  <div class="timeline-section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>{{ tr('timeline_section',lang) }}</div><h2>{{ tr('timeline_title',lang) }}</h2></div><span class="timeline-summary-chip">{{ tr('timeline_summary',lang) }}</span></div>
+  <div class="timeline-chart">
+    <div class="timeline-chart-heading"><h3>{{ tr('timeline_chart_title',lang) }}</h3><span>{{ tr('timeline_date_range',lang) }}</span></div>
+    <div class="timeline-chart-grid">
+      <div class="timeline-month timeline-empty"></div><div class="timeline-month">{{ tr('timeline_january',lang) }}</div><div class="timeline-month">{{ tr('timeline_february',lang) }}</div><div class="timeline-month">{{ tr('timeline_march_april',lang) }}</div>
+      <div class="timeline-phase-label phase-pilot"><strong>{{ tr('timeline_phase_1',lang) }}</strong><small>{{ tr('timeline_phase_1_sub',lang) }}</small></div>
+      <div class="timeline-lane"><span class="timeline-bar bar-pilot">1/4–1/22 · {{ tr('timeline_pilot_bar',lang) }}</span></div><div class="timeline-lane"></div><div class="timeline-lane"></div>
+      <div class="timeline-phase-label phase-prep"><strong>{{ tr('timeline_phase_2',lang) }}</strong><small>{{ tr('timeline_phase_2_sub',lang) }}</small></div>
+      <div class="timeline-lane timeline-prep-lane"><span class="timeline-bar bar-prep">1/23–2/20 · {{ tr('timeline_prep_bar',lang) }}</span></div><div class="timeline-lane"></div>
+      <div class="timeline-phase-label phase-collection"><strong>{{ tr('timeline_phase_3',lang) }}</strong><small>{{ tr('timeline_scale_note',lang) }}</small></div>
+      <div class="timeline-lane"></div><div class="timeline-lane"></div>
+      <div class="timeline-lane timeline-window-lane">
+        {% for node in [('3/3','W2','P1','navy'),('3/10','W3','P2+O1','teal'),('3/17','W4','P3+O2','teal'),('3/24','W5','P4+O3','teal'),('3/31','M2','O4','orange'),('4/2','✳','50%','gold')] %}
+        <div class="timeline-node timeline-node-{{ node[3] }}"><small>{{ node[0] }}</small><strong>{{ node[1] }}</strong><span>{{ node[2] }}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="timeline-table-wrap">
+    <table class="timeline-table">
+      <thead><tr><th>{{ tr('timeline_col_date',lang) }}</th><th>{{ tr('timeline_col_term',lang) }}</th><th>{{ tr('timeline_col_phase',lang) }}</th><th>{{ tr('timeline_col_plan',lang) }}</th></tr></thead>
+      <tbody>
+        <tr><td>1/4 – 1/22</td><td>{{ tr('timeline_pilot_term',lang) }}</td><td><span class="timeline-tag tag-pilot">{{ tr('timeline_pilot_tag',lang) }}</span></td><td>{{ tr('timeline_pilot_plan',lang) }}</td></tr>
+        <tr><td>1/23 – 2/20</td><td>{{ tr('timeline_break_term',lang) }}</td><td><span class="timeline-tag tag-prep">{{ tr('timeline_prep_tag',lang) }}</span></td><td>{{ tr('timeline_prep_plan',lang) }}</td></tr>
+        <tr><td>3/3 – 3/4</td><td>{{ tr('timeline_w2_term',lang) }}</td><td><span class="timeline-tag tag-window">{{ tr('timeline_window_1',lang) }}</span></td><td>{{ tr('timeline_w2_plan',lang) }}</td></tr>
+        <tr><td>3/10 – 3/11</td><td>{{ tr('timeline_w3_term',lang) }}</td><td><span class="timeline-tag tag-window">{{ tr('timeline_window_2',lang) }}</span></td><td>{{ tr('timeline_w3_plan',lang) }}</td></tr>
+        <tr><td>3/17 – 3/18</td><td>{{ tr('timeline_w4_term',lang) }}</td><td><span class="timeline-tag tag-window">{{ tr('timeline_window_3',lang) }}</span></td><td>{{ tr('timeline_w4_plan',lang) }}</td></tr>
+        <tr><td>3/24 – 3/25</td><td>{{ tr('timeline_w5_term',lang) }}</td><td><span class="timeline-tag tag-window">{{ tr('timeline_window_4',lang) }}</span></td><td>{{ tr('timeline_w5_plan',lang) }}</td></tr>
+        <tr><td>3/31 – 4/1</td><td>{{ tr('timeline_m2_term',lang) }}</td><td><span class="timeline-tag tag-last-window">{{ tr('timeline_window_5',lang) }}</span></td><td>{{ tr('timeline_m2_plan',lang) }}</td></tr>
+        <tr><td>4/2</td><td>{{ tr('timeline_final_term',lang) }}</td><td><span class="timeline-tag tag-final">{{ tr('timeline_final_tag',lang) }}</span></td><td>{{ tr('timeline_final_plan',lang) }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="section-heading"><div><span class="section-overline">{{ tr('study_path_overline',lang) }}</span><h2>{{ tr('study_path_title',lang) }}</h2></div><span class="section-side-note">{{ tr('study_path_side',lang) }}</span></section>
+<section class="path-grid">
+  {% set pre_status = schedule_status.pre %}<a class="path-card path-blue" href="/preconditions"><span class="card-index">01</span><span class="path-icon">◌</span><span class="path-card-title">{{ tr('card_pre_title',lang) }}</span><span class="path-card-desc">{{ tr('card_pre_desc',lang) }}</span><span class="path-card-bottom"><span class="status-pill {{ 'status-open' if pre_status == 'open' else 'status-soon' if pre_status == 'waiting' else 'status-closed' }}"><i></i>{{ tr('open_now' if pre_status == 'open' else 'waiting' if pre_status == 'waiting' else 'closed_status',lang) }}</span><span class="card-arrow">↗</span></span></a>
+  {% set over_status = schedule_status.over %}<a class="path-card path-teal" href="/overwork"><span class="card-index">02</span><span class="path-icon">◉</span><span class="path-card-title">{{ tr('card_over_title',lang) }}</span><span class="path-card-desc">{{ tr('card_over_desc',lang) }}</span><span class="path-card-bottom"><span class="status-pill {{ 'status-open' if over_status == 'open' else 'status-soon' if over_status == 'waiting' else 'status-closed' }}"><i></i>{{ tr('open_now' if over_status == 'open' else 'waiting' if over_status == 'waiting' else 'closed_status',lang) }}</span><span class="card-arrow">↗</span></span></a>
+  {% set raffle_status = schedule_status.raffle %}<a class="path-card path-sand" href="/raffle"><span class="card-index">03</span><span class="path-icon">✳</span><span class="path-card-title">{{ tr('card_raffle_title',lang) }}</span><span class="path-card-desc">{{ tr('card_raffle_desc',lang) }}</span><span class="path-card-bottom"><span class="status-pill {{ 'status-open' if raffle_status == 'open' else 'status-soon' if raffle_status == 'waiting' else 'status-closed' }}"><i></i>{{ tr('open_now' if raffle_status == 'open' else 'waiting' if raffle_status == 'waiting' else 'closed_status',lang) }}</span><span class="card-arrow">↗</span></span></a>
+</section>
+<section class="bottom-callout"><div class="callout-symbol">↗</div><div><strong>{{ tr('callout_title',lang) }}</strong><p>{{ tr('callout_desc',lang) }}</p></div><a href="/account">{{ tr('account_cta',lang) }} <span>→</span></a></section>
+{% endblock %}

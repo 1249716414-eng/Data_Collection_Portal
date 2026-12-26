@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('nav_raffle',lang) }}{% endblock %}
+{% block content %}
+<div class="eyebrow"><span class="eyebrow-line"></span>{{ tr('raffle_eyebrow',lang) }}</div>
+<div class="raffle-page-heading"><div><h1 class="page-title">{{ tr('raffle_title',lang) }}</h1><p class="page-subtitle">{{ tr('raffle_subtitle',lang) }}</p></div><div class="raffle-total"><strong>5</strong><span>{{ tr('raffle_weekly_pool_label',lang) }}</span></div></div>
+<div class="raffle-rules"><span class="survey-banner-icon">✳</span><p>{{ tr('raffle_rules',lang) }}</p></div>
+{% if notice and notice in ['won','lost','already','sold_out','incomplete','closed','unavailable'] %}<div class="survey-feedback {% if notice == 'won' %}success-feedback{% else %}error-feedback{% endif %}" role="status"><span>{% if notice == 'won' %}✓{% else %}!{% endif %}</span>{% if notice == 'won' and final_draw %}{{ tr('raffle_notice_final_won',lang) }}{% else %}{{ tr('raffle_notice_' ~ notice,lang) }}{% endif %}</div>{% endif %}
+<div class="raffle-week-list">
+  {% for week in weeks %}
+  <article class="raffle-week-card raffle-state-{{ week.status }}">
+    <header class="raffle-week-header"><div><span class="section-overline">{{ tr('raffle_dates',lang) }} · {{ week.period_text }}</span><h2>{{ tr(week.label,lang) }}</h2></div><span class="raffle-status-pill raffle-status-{{ week.status }}">{{ tr('raffle_status_' ~ week.status,lang) }}</span></header>
+    <div class="raffle-week-body">
+      <div class="raffle-pool-meter"><span>{{ tr('raffle_pool',lang) }}</span><strong>{% if week.is_final %}50%{% else %}{{ week.remaining }} / 5{% endif %}</strong><small>{{ tr('raffle_final_pool' if week.is_final else 'raffle_remaining',lang) }}</small><span class="raffle-candidate-count">{{ tr('raffle_qualified_remaining',lang) }} · {{ week.qualified_remaining }}</span></div>
+      <div class="raffle-tasks"><h3>{{ tr('raffle_final_task_list' if week.is_final else 'raffle_task_list',lang) }}</h3>{% for task in week.tasks %}<div class="raffle-task"><span class="raffle-task-check {{ 'is-done' if task.done else '' }}">{% if task.done %}✓{% else %}·{% endif %}</span><span>{{ tr(task.label,lang) }}</span><small>{{ tr('raffle_task_done' if task.done else 'raffle_task_pending',lang) }}</small></div>{% endfor %}</div>
+    </div>
+    {% if week.status == 'available' %}<form class="raffle-draw-row" method="post" action="/raffle/draw/{{ week.id }}"><span>{{ tr('raffle_random',lang) }}</span><button class="button button-primary" type="submit">{{ tr('raffle_final_draw_button' if week.is_final else 'raffle_draw_button',lang) }} <span>→</span></button></form>
+    {% elif week.status == 'won' %}<div class="raffle-result-row"><span class="history-check">✓</span><strong>{{ tr('raffle_final_won_message' if week.is_final else 'raffle_won_message',lang) }}</strong></div>
+    {% elif week.status == 'lost' %}<div class="raffle-result-row raffle-result-lost"><span>×</span><strong>{{ tr('raffle_lost_message',lang) }}</strong></div>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% if notice == 'won' %}<script>
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const layer = document.createElement('div');
+  layer.className = 'confetti-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  const colors = ['#15a494', '#e4b85d', '#527fb0', '#e87969', '#85c9b8', '#d98ca6'];
+  for (let i = 0; i < 150; i += 1) {
+    const piece = document.createElement('i');
+    piece.className = 'confetti-piece';
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.setProperty('--drift', `${(Math.random() - .5) * 260}px`);
+    piece.style.setProperty('--spin', `${Math.random() * 900 - 450}deg`);
+    piece.style.animationDelay = `${Math.random() * .8}s`;
+    piece.style.animationDuration = `${2.5 + Math.random() * 1.8}s`;
+    if (Math.random() > .55) piece.classList.add('confetti-circle');
+    layer.appendChild(piece);
+  }
+  document.body.appendChild(layer);
+  window.setTimeout(() => layer.remove(), 5200);
+  window.history.replaceState({}, '', window.location.pathname);
+})();
+</script>{% endif %}
+{% if claim_result %}<div class="claim-modal-backdrop" id="claim-modal" role="dialog" aria-modal="true" aria-labelledby="claim-modal-title">
+  <section class="claim-modal-card">
+    <button class="claim-modal-close" type="button" aria-label="{{ tr('raffle_claim_close',lang) }}" onclick="document.getElementById('claim-modal').remove()">×</button>
+    <span class="claim-modal-spark">✦</span>
+    <h2 id="claim-modal-title">{{ tr('raffle_claim_title',lang) }}</h2>
+    <p class="claim-modal-prize">{{ tr('raffle_claim_vouchers_one',lang) if claim_result.voucher_count == 1 else tr('raffle_claim_vouchers_many',lang).format(n=claim_result.voucher_count) }}</p>
+    <p class="claim-modal-copy">{{ tr('raffle_claim_instructions',lang) }}</p>
+    <div class="claim-qr-wrap"><img src="{{ claim_result.qr_data_url }}" alt="{{ tr('raffle_claim_qr_alt',lang) }}"></div>
+    <span class="claim-code-label">{{ tr('raffle_claim_number',lang) }}</span>
+    <div class="claim-code-row"><code id="raffle-claim-code">{{ claim_result.code }}</code><button type="button" data-copied="{{ tr('raffle_claim_copied',lang) }}" onclick="copyTextWithFallback(document.getElementById('raffle-claim-code').textContent.trim(), this, this.dataset.copied)">{{ tr('raffle_claim_copy',lang) }}</button></div>
+    <p class="claim-privacy-note">{{ tr('raffle_claim_privacy',lang) }}</p>
+    <button class="button button-primary claim-done" type="button" onclick="document.getElementById('claim-modal').remove()">{{ tr('raffle_claim_close',lang) }}</button>
+  </section>
+</div>
+<script>
+function copyTextWithFallback(text, button, copiedLabel) {
+  const done = () => {
+    if (button && copiedLabel) button.textContent = copiedLabel;
+  };
+  const fallbackCopy = () => {
+    const el = document.createElement('textarea');
+    el.value = text;
+    el.setAttribute('readonly', '');
+    el.contentEditable = 'true';
+    el.style.position = 'fixed';
+    el.style.top = '0';
+    el.style.left = '0';
+    el.style.width = '1px';
+    el.style.height = '1px';
+    el.style.padding = '0';
+    el.style.border = '0';
+    el.style.opacity = '0';
+    el.style.fontSize = '16px';
+    document.body.appendChild(el);
+    const selection = window.getSelection();
+    const prevRange = selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+    el.focus();
+    el.select();
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    if (selection) {
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+    el.setSelectionRange(0, text.length);
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch (_) {
+      copied = false;
+    }
+    if (selection) {
+      selection.removeAllRanges();
+      if (prevRange) selection.addRange(prevRange);
+    }
+    el.remove();
+    if (copied) done();
+    return copied;
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy());
+    return;
+  }
+  fallbackCopy();
+}
+</script>{% endif %}
+{% endblock %}

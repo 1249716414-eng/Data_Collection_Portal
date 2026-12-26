@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ tr('nav_overwork',lang) }}{% endblock %}
+{% block content %}
+<div class="eyebrow"><span class="eyebrow-line"></span>{{ tr('over_window_label',lang) }}</div>
+<div class="survey-heading"><div><h1 class="page-title">{{ tr('cbis_title',lang) }}</h1></div><div class="survey-count"><strong>{{ questions|length }}</strong><span>{{ tr('cbis_required',lang) }}</span></div></div>
+<div class="survey-banner"><span class="survey-banner-icon">i</span><p>{{ tr('required_notice',lang) }}<br>{{ tr('cbis_week_notice',lang) }}<span class="survey-reassurance">{{ tr('survey_reassurance',lang) }}</span></p><span class="required-mark">* {{ tr('required',lang) }}</span></div>
+<div class="cbis-scale-legend" role="note" aria-label="CBIS 1–5">
+  {% for item in cbis_scale %}
+  <div class="cbis-legend-item"><span>{{ tr(item.label,lang) }}</span><strong>{{ item.value }}</strong><small>{{ tr(item.percent,lang) }}</small></div>
+  {% endfor %}
+</div>
+{% if survey_closed or not survey_open %}<div class="survey-feedback error-feedback" role="status"><span>!</span>{{ tr('survey_closed',lang) }}</div>{% endif %}
+{% if submitted %}<div class="survey-feedback success-feedback" role="status"><span>✓</span>{{ tr('overwork_saved',lang) }}</div>{% endif %}
+{% if duplicate or (survey_open and not available_windows) %}<div class="survey-feedback success-feedback" role="status"><span>✓</span>{{ tr('survey_window_completed',lang) }}</div>{% endif %}
+{% if error %}<div class="survey-feedback error-feedback" role="alert"><span>!</span>{{ tr('form_error',lang) }}</div>{% endif %}
+{% if survey_open and available_windows %}
+<form method="post" action="/overwork" class="survey-form cbis-form">
+  <label class="admin-muted" for="over-window">{{ tr('select_window',lang) }}</label><select id="over-window" name="window_id" required style="max-width:360px;padding:10px;border:1px solid #dfe7ed;border-radius:7px;background:#fff;color:#294c65">{% for window in available_windows %}<option value="{{ window.id }}" {% if selected_window == window.id %}selected{% endif %}>{{ tr(window.label,lang) }} · {{ window.start_at.strftime('%Y-%m-%d %H:%M') }} – {{ window.end_at.strftime('%Y-%m-%d %H:%M') }}</option>{% endfor %}</select>
+  <section class="cbis-section">
+    {% for q in questions %}
+    <article class="question-card cbis-question">
+      <div class="question-index">Q{{ loop.index }}.</div>
+      <div class="question-content">
+        <h3>{{ q.get(lang,q.id) }} <span class="required-mark">*</span></h3>
+        {% if q.kind == 'number' %}<input name="{{ q.id }}" type="number" {% if q.min not in (none,'') %}min="{{ q.min }}"{% endif %} {% if q.max not in (none,'') %}max="{{ q.max }}"{% endif %} step="{{ q.step }}" value="{{ values.get(q.id,'') if values else '' }}" required>
+        {% else %}<fieldset class="scale-field cbis-scale-field" aria-label="{{ q.get(lang,q.id) }}">
+          <div class="cbis-scale-row">
+            {% for option in q.options %}<label class="scale-option"><input type="radio" name="{{ q.id }}" value="{{ option }}" {% if values and values.get(q.id) == (option|string) %}checked{% endif %} required aria-label="{{ option }}"><span>{{ option }}</span></label>{% endfor %}
+          </div>
+          <div class="scale-ends"><span>{{ q.get('low_' ~ lang,'') }}</span><span>{{ q.get('high_' ~ lang,'') }}</span></div>
+        </fieldset>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  <div class="survey-submit-row"><div><span class="required-mark">*</span> {{ tr('required',lang) }}</div><button class="button button-primary submit-survey" type="submit">{{ tr('survey_submit',lang) }} <span>→</span></button></div>
+</form>{% endif %}
+<section class="submission-history"><div class="history-title"><div><span class="section-overline">{{ tr('your_records_zh',lang) }}</span><h2>{{ tr('overwork_history',lang) }}</h2></div><span class="record-count">{{ total }}</span></div>
+  {% if submissions %}<div class="history-list">{% for item in submissions %}<div class="history-item"><span class="history-check">✓</span><div><strong>{{ tr('cbis_title',lang) }}</strong><small>{{ tr('submitted_at',lang) }} · {{ item.created_at[:16].replace('T',' ') }} · {{ tr('window_id_label',lang) }}: {{ item.window_id }}</small></div><span class="history-number">{{ '%02d'|format(total-loop.index0) }}</span></div>{% endfor %}</div>{% else %}<p class="no-history">{{ tr('no_submissions',lang) }}</p>{% endif %}
+</section>
+{% endblock %}

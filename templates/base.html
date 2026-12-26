@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{ 'en' if lang == 'en' else 'zh-CN' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>{% block title %}学生过劳预测{% endblock %} · Student Overworking Prediction</title>
+  <link rel="stylesheet" href="/static/portal.css?v=raffle-1">
+</head>
+<body class="portal-body">
+  <aside class="sidebar">
+    <a class="brand" href="/home" aria-label="{{ tr('home_aria',lang) }}">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span class="brand-copy"><strong>STUDENT</strong><small>OVERWORKING PREDICTION</small></span>
+    </a>
+      <div class="sidebar-label">{{ tr('research_portal', lang) }} <span>{{ tr('portal_subbrand',lang) }}</span></div>
+    <nav class="main-nav" aria-label="主导航">
+      <a class="nav-link {{ 'active' if active == 'home' else '' }}" href="/home"><span class="nav-icon">⌂</span><span>{{ tr('nav_home', lang) }}</span></a>
+      <a class="nav-link {{ 'active' if active == 'preconditions' else '' }}" href="/preconditions"><span class="nav-icon">◌</span><span>{{ tr('nav_preconditions', lang) }}</span></a>
+      <a class="nav-link {{ 'active' if active == 'overwork' else '' }}" href="/overwork"><span class="nav-icon">◉</span><span>{{ tr('nav_overwork', lang) }}</span></a>
+      <a class="nav-link {{ 'active' if active == 'raffle' else '' }}" href="/raffle"><span class="nav-icon">✳</span><span>{{ tr('nav_raffle', lang) }}</span>{% if raffle_pending %}<span class="raffle-nav-badge" aria-label="{{ tr('raffle_notice_label',lang) }}">!</span>{% endif %}</a>
+      <a class="nav-link locked {{ 'active' if active == 'prediction' else '' }}" href="/prediction" aria-label="{{ tr('nav_prediction', lang) }} · {{ tr('locked', lang) }}"><span class="nav-icon">⌁</span><span>{{ tr('nav_prediction', lang) }}</span><span class="lock-chip">{{ tr('locked', lang) }}</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="privacy-mini"><span class="privacy-lock">⌑</span><div><strong>{{ tr('privacy_title', lang) }}</strong><small>{{ tr('privacy_desc', lang) }}</small></div></div>
+      <a class="nav-link account-link {{ 'active' if active == 'account' else '' }}" href="/account"><span class="avatar-mini">{{ user.token[-2:]|upper }}</span><span>{{ tr('nav_account', lang) }}</span></a>
+    </div>
+  </aside>
+  <main class="main-shell">
+    <header class="topbar">
+      <div class="mobile-brand"><span class="brand-mark"><span></span><span></span><span></span></span><strong>STUDENT OVERWORKING</strong></div>
+      <div class="topbar-note"><span class="status-dot"></span>{{ tr('research_portal', lang) }} <span class="topbar-divider">/</span> {{ tr('local_preview', lang) }}</div>
+      <div class="topbar-actions"><div class="lang-switch" aria-label="Language"><a class="{{ 'selected' if lang == 'zh' else '' }}" href="/language/zh">中</a><span>/</span><a class="{{ 'selected' if lang == 'en' else '' }}" href="/language/en">EN</a></div><a class="top-account" href="/account"><span class="avatar-mini">{{ user.token[-2:]|upper }}</span><span>{{ tr('my_account', lang) }}</span></a></div>
+    </header>
+    <nav class="mobile-nav" aria-label="移动端主导航">
+      <a class="{{ 'active' if active == 'home' else '' }}" href="/home">{{ tr('nav_home', lang) }}</a>
+      <a class="{{ 'active' if active == 'preconditions' else '' }}" href="/preconditions">{{ tr('nav_preconditions', lang) }}</a>
+      <a class="{{ 'active' if active == 'overwork' else '' }}" href="/overwork">{{ tr('nav_overwork', lang) }}</a>
+      <a class="{{ 'active' if active == 'raffle' else '' }}" href="/raffle">{{ tr('nav_raffle', lang) }}{% if raffle_pending %}<span class="raffle-nav-badge" aria-label="{{ tr('raffle_notice_label',lang) }}">!</span>{% endif %}</a>
+      <a class="locked {{ 'active' if active == 'prediction' else '' }}" href="/prediction">{{ tr('nav_prediction', lang) }} · {{ tr('locked', lang) }}</a>
+      <a class="{{ 'active' if active == 'account' else '' }}" href="/account">{{ tr('nav_account', lang) }}</a>
+    </nav>
+    <div class="page-content">{% block content %}{% endblock %}</div>
+    <footer class="site-footer"><span>{{ tr('footer_brand', lang) }}</span><span>{{ tr('footer_line', lang) }}</span></footer>
+  </main>
+</body>
+</html>

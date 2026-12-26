@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="{{ 'en' if lang == 'en' else 'zh-CN' }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>{% if mode == 'login' %}{{ tr('login_title',lang) }}{% elif mode == 'register' %}{{ tr('register_title',lang) }}{% else %}{{ tr('token_ready_title',lang) }}{% endif %} · Student Overworking Prediction</title>
+  <link rel="stylesheet" href="/static/portal.css">
+</head>
+<body class="auth-body">
+  <div class="auth-top"><a class="brand" href="/" aria-label="{{ tr('nav_home',lang) }}"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-copy"><strong>STUDENT</strong><small>OVERWORKING PREDICTION</small></span></a><div class="auth-top-actions"><span class="auth-top-note"><span class="status-dot"></span>{{ tr('auth_anonymous',lang) }}</span><div class="lang-switch" aria-label="Language"><a class="{{ 'selected' if lang == 'zh' else '' }}" href="/language/zh">中</a><span>/</span><a class="{{ 'selected' if lang == 'en' else '' }}" href="/language/en">EN</a></div></div></div>
+  <main class="auth-layout">
+    <section class="auth-story">
+      <div class="eyebrow"><span class="eyebrow-line"></span>{{ tr('auth_kicker',lang) }}</div>
+      <h1>{{ tr('auth_head_1',lang) }}<br><em>{{ tr('auth_head_2',lang) }}</em></h1>
+      <p class="auth-lead">{{ tr('auth_intro',lang) }}</p>
+      <div class="story-orbit" aria-hidden="true"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-node node-a">{{ tr('preconditions',lang) }}</div><div class="orbit-node node-b">{{ tr('continuous_observation',lang) }}</div><div class="orbit-node node-c">{{ tr('early_alert',lang) }}</div><div class="orbit-center"><span class="brand-mark"><span></span><span></span><span></span></span><small>{{ tr('week_t_plus',lang) }}</small></div></div>
+      <div class="auth-proof"><span class="proof-icon">⌑</span><span><strong>{{ tr('auth_proof',lang) }}</strong><small>{{ tr('auth_proof_desc',lang) }}</small></span></div>
+    </section>
+    <section class="auth-panel-wrap">
+      <div class="auth-panel">
+        {% if mode == 'login' %}
+          <div class="panel-kicker">{{ tr('login_step_zh',lang) }} <span>01 / 03</span></div>
+          <h2>{{ tr('login_title',lang) }}</h2><p class="panel-sub">{{ tr('login_desc',lang) }}</p>
+          {% if error %}<div class="form-alert" role="alert">{{ error }}</div>{% endif %}
+          <form method="post" action="/login" class="auth-form">
+            <label for="token">{{ tr('token_label',lang) }}</label><input id="token" name="token" autocomplete="username" placeholder="{{ tr('token_placeholder',lang) }}" required>
+            <label for="password">{{ tr('password_label',lang) }}</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="{{ tr('password_placeholder',lang) }}" required>
+            <button class="button button-primary button-full" type="submit">{{ tr('login_button',lang) }} <span>→</span></button>
+          </form>
+          <div class="form-switch">{{ tr('no_token',lang) }} <a href="/register">{{ tr('register_link',lang) }} <span>→</span></a></div>
+          <div class="session-note"><span>◷</span>{{ tr('session_note',lang) }}</div>
+        {% elif mode == 'register' %}
+          <div class="panel-kicker">{{ tr('register_step_zh',lang) }} <span>02 / 03</span></div>
+          <h2>{{ tr('register_title',lang) }}</h2><p class="panel-sub">{{ tr('register_desc',lang) }}</p>
+          {% if error %}<div class="form-alert" role="alert">{{ error }}</div>{% endif %}
+          <form method="post" action="/register" class="auth-form">
+            <label for="password">{{ tr('set_password',lang) }}</label><input id="password" name="password" type="password" minlength="8" autocomplete="new-password" placeholder="{{ tr('password_min',lang) }}" required>
+            <label for="confirm_password">{{ tr('confirm_password',lang) }}</label><input id="confirm_password" name="confirm_password" type="password" minlength="8" autocomplete="new-password" placeholder="{{ tr('confirm_placeholder',lang) }}" required>
+            <button class="button button-primary button-full" type="submit">{{ tr('generate_token',lang) }} <span>→</span></button>
+          </form>
+          <div class="form-switch">{{ tr('have_token',lang) }} <a href="/login">{{ tr('login_link',lang) }} <span>→</span></a></div>
+          <div class="session-note"><span>⌑</span>{{ tr('no_identity',lang) }}</div>
+          <div class="register-consent-note">{{ tr('register_consent',lang) }}</div>
+        {% else %}
+          <div class="panel-kicker">{{ tr('ready_step_zh',lang) }} <span>03 / 03</span></div>
+          <h2>{{ tr('token_ready_title',lang) }}</h2><p class="panel-sub">{{ tr('token_ready_desc',lang) }}</p>
+          <div class="token-reveal"><span>{{ tr('your_token',lang) }}</span><strong id="new-token">{{ new_token }}</strong><button class="copy-button" type="button" data-copied="{{ tr('copied',lang) }}" onclick="copyTextWithFallback(document.getElementById('new-token').textContent.trim(), this, this.dataset.copied)">{{ tr('copy_token',lang) }}</button></div>
+          <script>
+          function copyTextWithFallback(text, button, copiedLabel) {
+            const done = () => {
+              if (button && copiedLabel) button.textContent = copiedLabel;
+            };
+            const fallbackCopy = () => {
+              const el = document.createElement('textarea');
+              el.value = text;
+              el.setAttribute('readonly', '');
+              el.contentEditable = 'true';
+              el.style.position = 'fixed';
+              el.style.top = '0';
+              el.style.left = '0';
+              el.style.width = '1px';
+              el.style.height = '1px';
+              el.style.padding = '0';
+              el.style.border = '0';
+              el.style.opacity = '0';
+              el.style.fontSize = '16px';
+              document.body.appendChild(el);
+              const selection = window.getSelection();
+              const prevRange = selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+              el.focus();
+              el.select();
+              const range = document.createRange();
+              range.selectNodeContents(el);
+              if (selection) {
+                selection.removeAllRanges();
+                selection.addRange(range);
+              }
+              el.setSelectionRange(0, text.length);
+              let copied = false;
+              try {
+                copied = document.execCommand('copy');
+              } catch (_) {
+                copied = false;
+              }
+              if (selection) {
+                selection.removeAllRanges();
+                if (prevRange) selection.addRange(prevRange);
+              }
+              el.remove();
+              if (copied) done();
+              return copied;
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+              navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy());
+              return;
+            }
+            fallbackCopy();
+          }
+          </script>
+          <div class="form-alert success-alert">{{ tr('session_ready',lang) }}</div>
+          <a class="button button-primary button-full button-anchor" href="/home">{{ tr('enter_portal',lang) }} <span>→</span></a>
+          <div class="session-note"><span>!</span>{{ tr('token_warning',lang) }}</div>
+        {% endif %}
+      </div>
+      <div class="auth-footnote">Student Overworking Prediction <span>·</span> Research Portal</div>
+    </section>
+  </main>
+</body>
+</html>
