@@ -45,6 +45,10 @@ Sign in from the normal login page with the admin username; admins are redirecte
 - Back up `portal.db` yourself; it contains participant data and is not part of the repository.
 - Review applicable data-protection and ethics requirements before collecting real participant data.
 
+## License
+
+Released under the [MIT License](LICENSE).
+
 ## Project layout
 
 ```
