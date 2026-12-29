@@ -29,7 +29,7 @@
   <main class="main-shell">
     <header class="topbar">
       <div class="mobile-brand"><span class="brand-mark"><span></span><span></span><span></span></span><strong>STUDENT OVERWORKING</strong></div>
-      <div class="topbar-note"><span class="status-dot"></span>{{ tr('research_portal', lang) }} <span class="topbar-divider">/</span> {{ tr('local_preview', lang) }}</div>
+      <div class="topbar-note"><span class="status-dot"></span>{{ tr('research_portal', lang) }}</div>
       <div class="topbar-actions"><div class="lang-switch" aria-label="Language"><a class="{{ 'selected' if lang == 'zh' else '' }}" href="/language/zh">中</a><span>/</span><a class="{{ 'selected' if lang == 'en' else '' }}" href="/language/en">EN</a></div><a class="top-account" href="/account"><span class="avatar-mini">{{ user.token[-2:]|upper }}</span><span>{{ tr('my_account', lang) }}</span></a></div>
     </header>
     <nav class="mobile-nav" aria-label="移动端主导航">
